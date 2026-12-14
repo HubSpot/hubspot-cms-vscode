@@ -365,9 +365,9 @@
   },
   "hubdb_table": {
     "body": [
-      "hubdb_table(${1:table_id})"
+      "hubdb_table(${1:table_id}, ${2:on_missing_table})"
     ],
-    "description": "Returns information about a table\nParameters:\n- table_id(string) id or name of the table",
+    "description": "Returns information about a table\nParameters:\n- table_id(string) id or name of the table\n- on_missing_table(string) Behavior when the table is not found: ADD_ERROR (default, raises a fatal error) or RETURN_NULL (returns null without error)",
     "prefix": "~hubdb_table"
   },
   "hubdb_table_column": {
