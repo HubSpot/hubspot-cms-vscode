@@ -7,6 +7,10 @@
   <br>
 </h1>
 
+> **Maintenance status: KTLO (Keep The Lights On)**
+>
+> This extension is in maintenance-only mode as of December 2026. It receives security updates and dependency bumps, but no new features are planned. The following features are actively maintained: HubL syntax highlighting, linting, and snippets; project config validation; and account management. The Remote File System panel, file-creation commands (New Module, New Template, etc.), and the feedback panel have been removed. If you encounter a bug, please [open an issue](https://github.com/HubSpot/hubspot-cms-vscode/issues/new?assignees=&labels=bug&template=bug_report.md&title=).
+
 For fast HubSpot CMS Hub development right inside your editor.
 
 The new HubSpot panel in the activity bar provides developers with quick views and commands to manage their connected accounts with HubSpot, extending some of the functionality of the HubSpot command line interface into the editor directly. Additionally, the extension performs features such as language support, syntax highlighting for the [HubL templating language](https://designers.hubspot.com/docs/hubl/intro-to-hubl), as well as autocomplete for common HubL tags, filters, and functions.

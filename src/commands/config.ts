@@ -70,7 +70,6 @@ export const registerCommands = (context: ExtensionContext) => {
         console.log('Setting default account to: ', newDefaultAccount);
         setConfigAccountAsDefault(newDefaultAccount);
         trackEvent(TRACKED_EVENTS.UPDATE_DEFAULT_ACCOUNT);
-        commands.executeCommand(COMMANDS.REMOTE_FS.HARD_REFRESH);
         if (!silenceNotification) {
           showAutoDismissedStatusBarMessage(
             `Successfully set default account to ${newDefaultAccount}.`
@@ -120,7 +119,6 @@ export const registerCommands = (context: ExtensionContext) => {
                 showAutoDismissedStatusBarMessage(
                   `Successfully set default account to ${newDefaultAccount}.`
                 );
-                commands.executeCommand(COMMANDS.REMOTE_FS.HARD_REFRESH);
                 updateStatusBarItems();
               }
             });
@@ -157,7 +155,6 @@ export const registerCommands = (context: ExtensionContext) => {
                 `Successfully deleted account ${accountIdentifier}.`
               );
               trackEvent(TRACKED_EVENTS.DELETE_ACCOUNT);
-              commands.executeCommand(COMMANDS.REMOTE_FS.HARD_REFRESH);
               commands.executeCommand(EVENTS.ACCOUNT.REFRESH);
               updateStatusBarItems();
             }
