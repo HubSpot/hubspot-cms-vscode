@@ -10,7 +10,7 @@ suite('DocsTreeDataProvider', () => {
   test('getChildren returns 5 items', async () => {
     const provider = new DocsTreeDataProvider();
     const items = await provider.getChildren();
-    assert.strictEqual(items.length, 6);
+    assert.strictEqual(items.length, 5);
   });
 
   test('URL items produce tree items with url-link-tree-item contextValue', () => {
@@ -31,5 +31,4 @@ suite('DocsTreeDataProvider', () => {
       );
     }
   });
-
 });
