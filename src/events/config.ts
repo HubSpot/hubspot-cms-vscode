@@ -7,10 +7,11 @@ import {
   getUpdateLintingOnConfigChange,
   setLintingEnabledState,
 } from '../features/hublLinting';
-import { loadHubSpotConfigFile } from '../lib/config';
+import { loadHubSpotConfigFile, getHsSettingsFilePath } from '../lib/config';
 
 let configFoundAndLoaded = false;
 let hubspotConfigWatcher: FSWatcher | null;
+let hsSettingsWatcher: FSWatcher | null;
 
 export const registerEvents = (context: ExtensionContext) => {
   context.subscriptions.push(
@@ -27,16 +28,13 @@ export const registerEvents = (context: ExtensionContext) => {
 
         if (!hubspotConfigWatcher) {
           console.log(`watching: ${configPath}`);
-          // This triggers an in-memory update of the config when the file changes
           hubspotConfigWatcher = watch(
             configPath,
-            // Type should be WatchEventType but isn't present in types
             async (eventType: 'change' | 'rename') => {
               if (eventType === 'change') {
                 console.log(`${configPath} changed`);
                 loadHubSpotConfigFile(rootPath);
               } else if (eventType === 'rename') {
-                // 'rename' event is triggers for renames and deletes
                 console.log(`${configPath} renamed/deleted`);
                 loadHubSpotConfigFile(rootPath);
                 hubspotConfigWatcher && hubspotConfigWatcher.close();
@@ -45,6 +43,30 @@ export const registerEvents = (context: ExtensionContext) => {
               }
             }
           );
+        }
+
+        if (!hsSettingsWatcher) {
+          const hsSettingsPath = getHsSettingsFilePath();
+          if (hsSettingsPath) {
+            console.log(`watching: ${hsSettingsPath}`);
+            hsSettingsWatcher = watch(
+              hsSettingsPath,
+              async (eventType: 'change' | 'rename') => {
+                if (eventType === 'change') {
+                  console.log(`${hsSettingsPath} changed`);
+                  loadHubSpotConfigFile(rootPath);
+                  commands.executeCommand(EVENTS.ACCOUNT.REFRESH);
+                  updateStatusBarItems();
+                } else if (eventType === 'rename') {
+                  console.log(`${hsSettingsPath} renamed/deleted`);
+                  loadHubSpotConfigFile(rootPath);
+                  hsSettingsWatcher && hsSettingsWatcher.close();
+                  hsSettingsWatcher = null;
+                  console.log(`stopped watching ${hsSettingsPath}`);
+                }
+              }
+            );
+          }
         }
       }
     )

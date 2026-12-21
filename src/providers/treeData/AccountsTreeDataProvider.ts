@@ -8,7 +8,7 @@ import {
 } from 'vscode';
 import {
   getConfig,
-  getAllConfigAccounts,
+  getLinkedOrAllConfigAccounts,
   getConfigDefaultAccountIfExists,
 } from '@hubspot/local-dev-lib/config';
 import { ENVIRONMENTS } from '@hubspot/local-dev-lib/constants/environments';
@@ -74,7 +74,7 @@ export class AccountsTreeDataProvider implements TreeDataProvider<HubSpotConfigA
   getChildren(): Thenable<HubSpotConfigAccount[] | undefined> {
     console.log('AccountsProvider:getChildren');
     this.config = getConfig();
-    const accounts = getAllConfigAccounts();
+    const accounts = getLinkedOrAllConfigAccounts();
 
     if (accounts) {
       this.hasAnyQAAccounts = accounts.some(
