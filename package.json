@@ -275,19 +275,7 @@
         "icon": "$(link-external)"
       }
     ],
-    "submenus": [
-      {
-        "id": "hubspot.submenus.template",
-        "label": "New Template..."
-      }
-    ],
     "menus": {
-      "explorer/context": [
-        {
-          "submenu": "hubspot.submenus.template",
-          "group": "navigation@999"
-        }
-      ],
       "view/item/context": [
         {
           "command": "hubspot.config.setDefaultAccount",
@@ -326,10 +314,6 @@
         },
         {
           "command": "hubspot.config.deleteAccount",
-          "when": "false"
-        },
-        {
-          "command": "hubspot.modals.openFeedbackPanel",
           "when": "false"
         },
         {
@@ -404,21 +388,17 @@
         "view": "hubspot.viewsWelcome.noFolderOpened",
         "contents": "You have not yet opened a folder.\n[Open Folder](command:workbench.action.files.openFileFolder)\nYou can clone a repository locally.\n[Clone Repository](command:git.clone)\nTo learn more about how to use git and source control in VS Code [read our docs](https://code.visualstudio.com/docs/sourcecontrol/overview).",
         "when": "workbench.explorer.emptyView.active"
-      },
-      {
-        "view": "hubspot.treedata.remoteFs",
-        "contents": "No remote file system contents found. Default portal may not be set, or portal remote file system may be empty."
       }
     ]
   },
   "dependencies": {
-    "@hubspot/local-dev-lib": "5.10.1",
-    "@hubspot/project-parsing-lib": "0.19.2",
+    "@hubspot/local-dev-lib": "5.17.0",
+    "@hubspot/project-parsing-lib": "0.23.8",
     "dayjs": "^1.11.7",
     "debounce": "1.2.1",
     "findup-sync": "^5.0.0",
     "jsonc-parser": "^3.3.1",
-    "semver": "^7.5.2"
+    "semver": "^7.8.6"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
@@ -431,13 +411,13 @@
     "@types/semver": "^7.3.8",
     "@types/vscode": "1.63.0",
     "@types/yargs": "^17.0.33",
-    "@vscode/test-cli": "^0.0.15",
+    "@vscode/test-cli": "^0.0.16",
     "@vscode/test-electron": "^2.5.2",
     "chalk": "4.1.2",
     "eslint": "^10.8.0",
     "globals": "^16.0.0",
     "husky": "^7.0.4",
-    "js-yaml": "^4.3.1",
+    "js-yaml": "^4.3.2",
     "node-fetch": "^2.6.9",
     "node-loader": "^2.0.0",
     "open": "^10.2.0",
@@ -446,7 +426,7 @@
     "ts-node": "^10.9.1",
     "tsx": "^4.22.4",
     "typescript": "^5.6.2",
-    "vitest": "^4.1.9",
+    "vitest": "^4.1.12",
     "webpack": "^5.104.1",
     "webpack-cli": "^4.7.2",
     "webpack-node-externals": "^3.0.0",
