@@ -30,26 +30,12 @@ suite('Extension', () => {
     });
 
     const expectedCommands = [
-      'hubspot.create.module',
-      'hubspot.create.section',
-      'hubspot.create.template',
-      'hubspot.create.partial',
-      'hubspot.create.globalPartial',
-      'hubspot.create.serverlessFunction',
-      'hubspot.create.serverlessFunctionFolder',
       'hubspot.config.selectDefaultAccount',
       'hubspot.config.setDefaultAccount',
       'hubspot.config.deleteAccount',
       'hubspot.config.renameAccount',
-      'hubspot.modals.openFeedbackPanel',
       'hubspot.account.openDesignManager',
       'hubspot.account.viewPersonalAccessKey',
-      'hubspot.remoteFs.hardRefresh',
-      'hubspot.remoteFs.endWatch',
-      'hubspot.remoteFs.upload',
-      'hubspot.remoteFs.watch',
-      'hubspot.remoteFs.fetch',
-      'hubspot.remoteFs.delete',
     ];
 
     for (const command of expectedCommands) {

@@ -17,7 +17,6 @@ import {
 } from '@hubspot/local-dev-lib/config';
 import { initializeTerminal } from './lib/terminal';
 import { initializeTracking, trackEvent } from './lib/tracking';
-import { maybeShowFeedbackRequest } from './features/feedbackRequest';
 import { initializeHubLAutoDetect } from './features/autoDetectHubl';
 import { initializeProjectConfigValidation } from './features/projectConfigValidation';
 import { getRootPath } from './lib/helpers';
@@ -58,7 +57,6 @@ export const activate = async (context: ExtensionContext) => {
   }
 
   // Additional post-registration steps
-  maybeShowFeedbackRequest(context);
   initializeTerminal();
   initializeStatusBar(context);
   initializeHubLAutoDetect(context);

@@ -9,11 +9,12 @@ export const runTerminalCommand = async (
 ): Promise<string> => {
   return new Promise((resolve, reject) => {
     try {
-      const cmd =
-        process.platform === 'win32'
-          ? `${terminalCommand} & exit`
-          : `${terminalCommand} && exit`;
-      exec(cmd, (error: Error, stdout: string, stderr: string) => {
+      const isWin = process.platform === 'win32';
+      const cmd = isWin
+        ? `${terminalCommand} & exit`
+        : `${terminalCommand} && exit`;
+      const options = isWin ? {} : { shell: process.env.SHELL || '/bin/zsh' };
+      exec(cmd, options, (error: Error, stdout: string, stderr: string) => {
         const err = error || stderr;
 
         if (err) {
@@ -95,7 +96,6 @@ export const installHsCli = async (): Promise<void> => {
 
 export const updateHsCliToLatestVersion = async (): Promise<void> => {
   const terminal = window.createTerminal();
-  const latestVersion = await checkAndSetHsCliLatestVersion();
   terminal.show();
 
   const hsLegacyInstalled: boolean = (
@@ -112,16 +112,7 @@ export const updateHsCliToLatestVersion = async (): Promise<void> => {
     }
   }
 
-  const hubspotUpdatedPoll = setInterval(async () => {
-    const hsVersion = await checkAndSetHsCliVersion();
-
-    if (hsVersion === latestVersion) {
-      clearInterval(hubspotUpdatedPoll);
-      window.showInformationMessage(
-        `HubSpot CLI updated to version ${latestVersion}.`
-      );
-    }
-  }, INTERVALS.POLLING.FAST);
+  commands.executeCommand('setContext', 'hubspot.updateAvailableForCLI', false);
 
   const cmd =
     process.platform === 'win32'

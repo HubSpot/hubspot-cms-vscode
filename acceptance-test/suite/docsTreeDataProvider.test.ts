@@ -7,10 +7,10 @@ suite('DocsTreeDataProvider', () => {
     await vscode.extensions.getExtension('HubSpot.hubl')!.activate();
   });
 
-  test('getChildren returns 6 items', async () => {
+  test('getChildren returns 5 items', async () => {
     const provider = new DocsTreeDataProvider();
     const items = await provider.getChildren();
-    assert.strictEqual(items.length, 6);
+    assert.strictEqual(items.length, 5);
   });
 
   test('URL items produce tree items with url-link-tree-item contextValue', () => {
@@ -30,19 +30,5 @@ suite('DocsTreeDataProvider', () => {
         'link-external'
       );
     }
-  });
-
-  test('feedback item produces command-tree-item with correct command', () => {
-    const provider = new DocsTreeDataProvider();
-    const feedbackRaw = {
-      title: 'Submit feedback',
-      command: 'hubspot.modals.openFeedbackPanel',
-    };
-    const item = provider.getTreeItem(feedbackRaw);
-    assert.strictEqual(item.contextValue, 'command-tree-item');
-    assert.strictEqual(
-      item.command?.command,
-      'hubspot.modals.openFeedbackPanel'
-    );
   });
 });

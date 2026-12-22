@@ -8,7 +8,6 @@ import {
 } from 'vscode';
 
 import { instanceOfLink, instanceOfCommand, Link } from '../../lib/types';
-import { COMMANDS } from '../../lib/constants';
 
 export class DocsTreeDataProvider implements TreeDataProvider<any> {
   getTreeItem(q: any): TreeItem {
@@ -42,10 +41,6 @@ export class DocsTreeDataProvider implements TreeDataProvider<any> {
       {
         label: 'About HubSpot VSCode Extension',
         url: 'https://github.com/HubSpot/hubspot-cms-vscode/blob/master/README.md',
-      },
-      {
-        title: 'Submit feedback',
-        command: COMMANDS.PANELS.OPEN_FEEDBACK_PANEL,
       },
     ]);
   }
