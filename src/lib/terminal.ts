@@ -1,6 +1,6 @@
 import { commands, window } from 'vscode';
 import { gt as isVersionUpToDate } from 'semver';
-const { spawn } = require('node:child_process');
+const { exec } = require('node:child_process');
 
 import { INTERVALS } from './constants';
 
@@ -10,27 +10,21 @@ export const runTerminalCommand = async (
   return new Promise((resolve, reject) => {
     try {
       const isWin = process.platform === 'win32';
-      const proc = isWin
-        ? spawn('cmd', ['/c', terminalCommand])
-        : spawn(process.env.SHELL || '/bin/zsh', ['-l', '-c', terminalCommand]);
+      const cmd = isWin
+        ? `${terminalCommand} & exit`
+        : `${terminalCommand} && exit`;
+      const options = isWin
+        ? {}
+        : { shell: process.env.SHELL || '/bin/zsh' };
+      exec(cmd, options, (error: Error, stdout: string, stderr: string) => {
+        const err = error || stderr;
 
-      let stdout = '';
-      let stderr = '';
-
-      proc.stdout.on('data', (data: Buffer) => {
-        stdout += data.toString();
-      });
-      proc.stderr.on('data', (data: Buffer) => {
-        stderr += data.toString();
-      });
-      proc.on('close', (code: number) => {
-        if (code !== 0) {
-          reject(new Error(stderr || `Command exited with code ${code}`));
+        if (err) {
+          reject(err);
         } else {
           resolve(stdout);
         }
       });
-      proc.on('error', reject);
     } catch (e) {
       reject(e);
     }
