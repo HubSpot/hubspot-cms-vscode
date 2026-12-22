@@ -115,7 +115,11 @@ const createFile = async (data, type) => {
 
   let snippets = {};
   for (let entry of docEntries) {
-    if (type === 'tags' && data.codeSnippets && data.codeSnippets[entry['name']]) {
+    if (
+      type === 'tags' &&
+      data.codeSnippets &&
+      data.codeSnippets[entry['name']]
+    ) {
       snippets[entry['name']] = createSnippet(
         entry,
         type,
