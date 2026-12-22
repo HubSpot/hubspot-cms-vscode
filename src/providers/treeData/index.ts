@@ -17,7 +17,8 @@ export const registerProviders = (context: ExtensionContext) => {
   );
 
   const updateAccountsDescription = () => {
-    accountsTreeView.description = accountsTreeDataProvider.getSettingsDescription();
+    accountsTreeView.description =
+      accountsTreeDataProvider.getSettingsDescription();
   };
 
   updateAccountsDescription();

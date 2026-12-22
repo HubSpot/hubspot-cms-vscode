@@ -20,25 +20,22 @@ function setupHsSettingsWatcher(settingsPath: string, rootPath: string) {
     return;
   }
   console.log(`watching: ${settingsPath}`);
-  hsSettingsWatcher = watch(
-    settingsPath,
-    (eventType: 'change' | 'rename') => {
-      if (eventType === 'change') {
-        console.log(`${settingsPath} changed`);
-        loadHubSpotConfigFile(rootPath);
-        commands.executeCommand(EVENTS.ACCOUNT.REFRESH);
-        updateStatusBarItems();
-      } else if (eventType === 'rename') {
-        console.log(`${settingsPath} renamed/deleted`);
-        loadHubSpotConfigFile(rootPath);
-        commands.executeCommand(EVENTS.ACCOUNT.REFRESH);
-        updateStatusBarItems();
-        hsSettingsWatcher && hsSettingsWatcher.close();
-        hsSettingsWatcher = null;
-        watchHsSettingsDir(settingsPath, rootPath);
-      }
+  hsSettingsWatcher = watch(settingsPath, (eventType: 'change' | 'rename') => {
+    if (eventType === 'change') {
+      console.log(`${settingsPath} changed`);
+      loadHubSpotConfigFile(rootPath);
+      commands.executeCommand(EVENTS.ACCOUNT.REFRESH);
+      updateStatusBarItems();
+    } else if (eventType === 'rename') {
+      console.log(`${settingsPath} renamed/deleted`);
+      loadHubSpotConfigFile(rootPath);
+      commands.executeCommand(EVENTS.ACCOUNT.REFRESH);
+      updateStatusBarItems();
+      hsSettingsWatcher && hsSettingsWatcher.close();
+      hsSettingsWatcher = null;
+      watchHsSettingsDir(settingsPath, rootPath);
     }
-  );
+  });
 }
 
 function watchHsSettingsDir(settingsPath: string, rootPath: string) {

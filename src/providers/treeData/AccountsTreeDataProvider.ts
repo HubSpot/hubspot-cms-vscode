@@ -15,7 +15,10 @@ import { ENVIRONMENTS } from '@hubspot/local-dev-lib/constants/environments';
 import { HubSpotConfig } from '@hubspot/local-dev-lib/types/Config';
 import { HubSpotConfigAccount } from '@hubspot/local-dev-lib/types/Accounts';
 import { HUBSPOT_ACCOUNT_TYPES } from '@hubspot/local-dev-lib/constants/config';
-import { getDisplayedHubSpotPortalInfo, getHsSettingsFilePath } from '../../lib/config';
+import {
+  getDisplayedHubSpotPortalInfo,
+  getHsSettingsFilePath,
+} from '../../lib/config';
 import { getRootPath } from '../../lib/helpers';
 
 const isDefaultAccount = (
@@ -77,7 +80,9 @@ export class AccountsTreeDataProvider implements TreeDataProvider<HubSpotConfigA
     if (rootPath) {
       process.env.INIT_CWD = rootPath;
     }
-    return getHsSettingsFilePath() ? 'filtered by .hs/settings.json' : undefined;
+    return getHsSettingsFilePath()
+      ? 'filtered by .hs/settings.json'
+      : undefined;
   }
 
   getChildren(): Thenable<HubSpotConfigAccount[] | undefined> {
