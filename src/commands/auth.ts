@@ -16,7 +16,7 @@ const isRemoteEnvironment = () => env.uiKind === UIKind.Web || !!env.remoteName;
 
 const handlePakAuth = async (rootPath: string) => {
   await env.openExternal(
-    Uri.parse('https://app.hubspot.com/personal-access-key')
+    Uri.parse('https://app.hubspot.com/l/personal-access-key')
   );
 
   const personalAccessKey = await window.showInputBox({
