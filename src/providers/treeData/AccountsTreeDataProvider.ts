@@ -16,6 +16,7 @@ import { HubSpotConfig } from '@hubspot/local-dev-lib/types/Config';
 import { HubSpotConfigAccount } from '@hubspot/local-dev-lib/types/Accounts';
 import { HUBSPOT_ACCOUNT_TYPES } from '@hubspot/local-dev-lib/constants/config';
 import { getDisplayedHubSpotPortalInfo } from '../../lib/config';
+import { getRootPath } from '../../lib/helpers';
 
 const isDefaultAccount = (
   account: HubSpotConfigAccount,
@@ -74,6 +75,10 @@ export class AccountsTreeDataProvider implements TreeDataProvider<HubSpotConfigA
   getChildren(): Thenable<HubSpotConfigAccount[] | undefined> {
     console.log('AccountsProvider:getChildren');
     this.config = getConfig();
+    const rootPath = getRootPath();
+    if (rootPath) {
+      process.env.INIT_CWD = rootPath;
+    }
     const accounts = getLinkedOrAllConfigAccounts();
 
     if (accounts) {
