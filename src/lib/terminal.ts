@@ -112,6 +112,12 @@ export const updateHsCliToLatestVersion = async (): Promise<void> => {
     }
   }
 
+  commands.executeCommand(
+    'setContext',
+    'hubspot.updateAvailableForCLI',
+    false
+  );
+
   const hubspotUpdatedPoll = setInterval(async () => {
     const hsVersion = await checkAndSetHsCliVersion();
 
