@@ -13,9 +13,7 @@ export const runTerminalCommand = async (
       const cmd = isWin
         ? `${terminalCommand} & exit`
         : `${terminalCommand} && exit`;
-      const options = isWin
-        ? {}
-        : { shell: process.env.SHELL || '/bin/zsh' };
+      const options = isWin ? {} : { shell: process.env.SHELL || '/bin/zsh' };
       exec(cmd, options, (error: Error, stdout: string, stderr: string) => {
         const err = error || stderr;
 
