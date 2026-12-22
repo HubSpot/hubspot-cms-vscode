@@ -29,13 +29,17 @@ export const activate = async (context: ExtensionContext) => {
   console.log('Activating Extension v', context.extension.packageJSON.version);
   const rootPath = getRootPath();
 
-  // Set HUBSPOT_CONFIG_PATH early if local config exists
-  // This allows local-dev-lib to find the config without relying on process.cwd()
-  // Only needed for local config; global config is always in a known location
-  if (rootPath && !globalConfigFileExists()) {
-    const localConfigPath = getLocalConfigFilePathIfExists(rootPath);
-    if (localConfigPath) {
-      process.env.HUBSPOT_CONFIG_PATH = localConfigPath;
+  if (rootPath) {
+    // local-dev-lib uses getCwd() (which reads INIT_CWD or process.cwd()) to findup
+    // config files. In a VS Code extension process.cwd() is the VS Code install dir,
+    // not the workspace root, so findup never finds .hs/settings.json or local configs.
+    process.env.INIT_CWD = rootPath;
+
+    if (!globalConfigFileExists()) {
+      const localConfigPath = getLocalConfigFilePathIfExists(rootPath);
+      if (localConfigPath) {
+        process.env.HUBSPOT_CONFIG_PATH = localConfigPath;
+      }
     }
   }
 

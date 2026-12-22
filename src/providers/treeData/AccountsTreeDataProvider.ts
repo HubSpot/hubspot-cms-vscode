@@ -8,14 +8,18 @@ import {
 } from 'vscode';
 import {
   getConfig,
-  getAllConfigAccounts,
+  getLinkedOrAllConfigAccounts,
   getConfigDefaultAccountIfExists,
 } from '@hubspot/local-dev-lib/config';
 import { ENVIRONMENTS } from '@hubspot/local-dev-lib/constants/environments';
 import { HubSpotConfig } from '@hubspot/local-dev-lib/types/Config';
 import { HubSpotConfigAccount } from '@hubspot/local-dev-lib/types/Accounts';
 import { HUBSPOT_ACCOUNT_TYPES } from '@hubspot/local-dev-lib/constants/config';
-import { getDisplayedHubSpotPortalInfo } from '../../lib/config';
+import {
+  getDisplayedHubSpotPortalInfo,
+  getHsSettingsFilePath,
+} from '../../lib/config';
+import { getRootPath } from '../../lib/helpers';
 
 const isDefaultAccount = (
   account: HubSpotConfigAccount,
@@ -71,10 +75,24 @@ export class AccountsTreeDataProvider implements TreeDataProvider<HubSpotConfigA
     );
   }
 
+  getSettingsDescription(): string | undefined {
+    const rootPath = getRootPath();
+    if (rootPath) {
+      process.env.INIT_CWD = rootPath;
+    }
+    return getHsSettingsFilePath()
+      ? 'filtered by .hs/settings.json'
+      : undefined;
+  }
+
   getChildren(): Thenable<HubSpotConfigAccount[] | undefined> {
     console.log('AccountsProvider:getChildren');
     this.config = getConfig();
-    const accounts = getAllConfigAccounts();
+    const rootPath = getRootPath();
+    if (rootPath) {
+      process.env.INIT_CWD = rootPath;
+    }
+    const accounts = getLinkedOrAllConfigAccounts();
 
     if (accounts) {
       this.hasAnyQAAccounts = accounts.some(

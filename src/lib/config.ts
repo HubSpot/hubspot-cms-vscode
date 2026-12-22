@@ -7,6 +7,10 @@ import {
   getGlobalConfigFilePath,
   getConfig,
 } from '@hubspot/local-dev-lib/config';
+import {
+  getHsSettingsFileIfExists,
+  getHsSettingsFilePath,
+} from '@hubspot/local-dev-lib/config/hsSettings';
 import { HubSpotConfig } from '@hubspot/local-dev-lib/types/Config';
 import { HubSpotConfigAccount } from '@hubspot/local-dev-lib/types/Accounts';
 import {
@@ -55,7 +59,15 @@ export const loadHubSpotConfigFile = (rootPath: string) => {
     globalConfigPath = getGlobalConfigFilePath();
   }
 
-  const resolvedConfigPath = globalConfigPath || deprecatedConfigPath;
+  const hsSettingsPath = getHsSettingsFilePath();
+  const hsSettingsExists = !!getHsSettingsFileIfExists();
+
+  // .hs/settings.json is valid context only when the global config (auth) also exists,
+  // since it stores account IDs that reference credentials in the global config.
+  const resolvedConfigPath =
+    globalConfigPath ||
+    deprecatedConfigPath ||
+    (hsSettingsExists && globalConfigExists ? hsSettingsPath : null);
 
   if (!resolvedConfigPath) {
     return;
@@ -117,6 +129,8 @@ export const loadHubSpotConfigFile = (rootPath: string) => {
     return resolvedConfigPath;
   }
 };
+
+export { getHsSettingsFilePath };
 
 export const initializeConfig = (rootPath: string) => {
   const configPath = loadHubSpotConfigFile(rootPath);
