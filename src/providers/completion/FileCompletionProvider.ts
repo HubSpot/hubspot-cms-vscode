@@ -1,13 +1,15 @@
 import * as vscode from 'vscode';
 import * as path from 'path';
 
-async function findInitialFiles(fileDir: string) {
-  const files = [];
-  const pattern = new vscode.RelativePattern(fileDir, '**/*');
-  for (const file of await vscode.workspace.findFiles(pattern)) {
-    files.push(path.relative(fileDir, file.path));
-  }
-  return files;
+async function findFilesRelativeTo(currentFileDir: string) {
+  const workspaceFolders = vscode.workspace.workspaceFolders;
+  const workspaceRoot = workspaceFolders?.[0]?.uri.fsPath ?? currentFileDir;
+  const pattern = new vscode.RelativePattern(workspaceRoot, '**/*');
+  const files = await vscode.workspace.findFiles(pattern);
+  return files.map((file) => {
+    const rel = path.relative(currentFileDir, file.fsPath);
+    return rel.startsWith('..') ? rel : `./${rel}`;
+  });
 }
 
 const shouldProvideCompletion = (linePrefix: string) => {
@@ -28,14 +30,14 @@ const getCompletionItems = (
   lineSuffix: string,
   triggerCharacter?: string
 ) => {
-  return findInitialFiles(currentFileDir).then((files) => {
+  return findFilesRelativeTo(currentFileDir).then((files) => {
     return files.map((file) => {
       const item = new vscode.CompletionItem(
-        `./${file}`,
+        file,
         vscode.CompletionItemKind.File
       );
       if (checkIfClosingQuoteExists(lineSuffix, triggerCharacter)) {
-        item.insertText = `./${file}${triggerCharacter} `;
+        item.insertText = `${file}${triggerCharacter} `;
       }
       return item;
     });
