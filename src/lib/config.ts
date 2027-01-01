@@ -77,7 +77,7 @@ export const loadHubSpotConfigFile = (rootPath: string) => {
     const mergeConfigCopy = 'Merge accounts';
     window
       .showWarningMessage(
-        `Found both global and deprecated account configuration files. Click "Merge configuration files" to merge them automatically.`,
+        `Found both global and deprecated account configuration files. Click "Merge accounts" to merge them automatically.`,
         mergeConfigCopy
       )
       .then((selection) => {
