@@ -78,9 +78,9 @@ const showHublDetectedMessage = (context: ExtensionContext) => {
   const hubLAssociatedMessage =
     'File associations were successfully updated. HubL will now be used for all HTML and CSS files in this workspace.';
   const noAssociationsMessage =
-    'If you would to update your file associations in the future to use the HubL language mode, see the [HubSpot VSCode documentation](https://github.com/HubSpot/hubspot-cms-vscode/tree/master#language-modes).';
+    'If you would like to update your file associations in the future to use the HubL language mode, see the [HubSpot VSCode documentation](https://github.com/HubSpot/hubspot-cms-vscode/tree/master#language-modes).';
   const neverAssociationsMessage =
-    "We will no longer ask you if you'd like to use HubL on any files in VSCode. If you'd like to turn back on HubL language auto-detection, you can toggle the 'Never Use Hubl' option in your settings. To manually update file associations, see the [HubSpot VSCode documentation].";
+    "We will no longer ask you if you'd like to use HubL on any files in VSCode. If you'd like to turn back on HubL language auto-detection, you can toggle the 'Never Use Hubl' option in your settings. To manually update file associations, see the [HubSpot VSCode documentation](https://github.com/HubSpot/hubspot-cms-vscode/tree/master#language-modes).";
 
   window
     .showInformationMessage(
